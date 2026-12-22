@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Window from "./window";
 import RunteqLogo from "../public/dev/RUNTEQ-Q-A.png";
 import BoitoreLogo from "../public/dev/boitore.png";
 
@@ -22,27 +22,24 @@ const projects = [
 
 const MyDevelop = () => {
   return (
-    <div className="sm:grid sm:grid-cols-2 sm:gap-6 my-8">
+    <div className="grid gap-6 md:grid-cols-2">
       {projects.map(({ href, image, alt, title, description }) => (
-        <Link
-          key={href}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group block border border-border-strong bg-white hover:shadow-card-hover transition-all duration-200 overflow-hidden mt-4 sm:mt-0"
-        >
-          <div className="relative w-full h-52 sm:h-64 bg-bg-muted">
-            <Image src={image} alt={alt} fill className="object-cover" />
+        <Window key={href} title={title}>
+          <div className="relative aspect-[16/9] bg-bg-subtle border-b border-border">
+            <Image src={image} alt={`${alt}の画面`} fill sizes="(min-width: 768px) 540px, 100vw" className="object-cover" />
           </div>
           <div className="p-5">
-            <h2 className="font-bold text-fg group-hover:opacity-60 transition-opacity tracking-tight">
-              {title}
-            </h2>
-            <p className="mt-2 text-sm text-fg-muted leading-relaxed">
-              {description}
-            </p>
+            <p className="leading-relaxed">{description}</p>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-4 px-4 py-2.5 bg-brand text-fg-inverse text-sm font-bold hover:bg-brand-hover"
+            >
+              サイトを開く
+            </a>
           </div>
-        </Link>
+        </Window>
       ))}
     </div>
   );

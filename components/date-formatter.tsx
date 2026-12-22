@@ -5,10 +5,9 @@ type Props = {
 };
 
 const DateFormatter = ({ dateString }: Props) => {
-  const date = moment(dateString).format("YYYY.MM.DD");
   return (
-    <time className="text-xs text-fg-subtle tracking-wider">
-      {date}
+    <time dateTime={dateString} className="text-sm text-fg-muted tabular-nums whitespace-nowrap">
+      {moment(dateString).format("YYYY.MM.DD")}
     </time>
   );
 };

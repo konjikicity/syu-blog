@@ -1,157 +1,147 @@
+import Window from "./window";
+
+const LINK = "text-brand underline underline-offset-4 hover:text-brand-hover";
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+
+const accounts = [
+  { href: "https://twitter.com/konjikicity", label: "Twitter" },
+  { href: "https://github.com/konjikicity", label: "GitHub" },
+];
+
+const jobs = ["ネトゲ廃人", "飲食店勤務", "Web Engineer"];
+
+const skills = [
+  {
+    group: "言語",
+    items: [
+      { name: "PHP", icon: `${DEVICON}/php/php-original.svg` },
+      { name: "Ruby", icon: `${DEVICON}/ruby/ruby-original.svg` },
+    ],
+  },
+  {
+    group: "バックエンド",
+    items: [
+      { name: "Laravel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" },
+      { name: "Rails", icon: `${DEVICON}/rails/rails-plain.svg` },
+    ],
+  },
+  {
+    group: "フロントエンド",
+    items: [
+      { name: "Next.js", icon: `${DEVICON}/nextjs/nextjs-original.svg` },
+      { name: "React", icon: `${DEVICON}/react/react-original.svg` },
+      { name: "Vue.js", icon: `${DEVICON}/vuejs/vuejs-original.svg` },
+    ],
+  },
+  {
+    group: "開発ツール",
+    items: [
+      { name: "Git", icon: `${DEVICON}/git/git-original.svg` },
+      { name: "Docker", icon: `${DEVICON}/docker/docker-original.svg` },
+      { name: "PostgreSQL", icon: `${DEVICON}/postgresql/postgresql-original.svg` },
+      { name: "MySQL", icon: `${DEVICON}/mysql/mysql-original.svg` },
+    ],
+  },
+];
+
+const articles = [
+  {
+    href: "https://note.com/konjikicity/n/n64442baaa971",
+    title: "ネトゲ廃人で引きこもりだった僕がエンジニアになるまで",
+  },
+  {
+    href: "https://qiita.com/konjikicity/items/005cda4b9248803efa7e",
+    title:
+      "【個人開発】母音法を広めたい！劇団四季も使っている『母音法』で発声練習ができるサービス『BOIトレ ~ 母音法で発声練習 ~』をリリースしました！",
+  },
+];
+
 const Profile = () => {
   return (
-    <div className="mt-4 mb-12 sm:my-12 mx-auto">
-      <div className="bg-white border border-border-strong p-6 sm:p-8">
-        <div className="flex items-center gap-4 pb-6 border-b border-border">
-          <img
-            className="h-14 w-14 rounded-full object-cover"
-            src="https://res.cloudinary.com/dzlhvpfmo/image/upload/v1695559567/syu-blog/syu_dyduwv.png"
-            alt="Syu Onoda のアイコン"
-          />
-          <div>
-            <p className="font-semibold text-fg">Syu Onoda</p>
-            <p className="text-sm text-fg-muted">@konjikicity</p>
-          </div>
-        </div>
-
-        <div className="flex items-start py-6 border-b border-border">
-          <p className="text-sm font-semibold text-fg w-1/3">Account</p>
-          <div className="flex flex-col gap-1">
-            <a
-              href="https://twitter.com/konjikicity"
-              className="text-sm text-brand hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Twitter
-            </a>
-            <a
-              href="https://github.com/konjikicity"
-              className="text-sm text-brand hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Github
-            </a>
-          </div>
-        </div>
-
-        <div className="flex items-center py-6 border-b border-border">
-          <p className="text-sm font-semibold text-fg w-1/3">Job</p>
-          <p className="text-sm text-fg-muted">Web Engineer</p>
-        </div>
-
-        <div className="sm:flex sm:items-start py-6 border-b border-border">
-          <p className="text-sm font-semibold text-fg w-1/3 pb-4 sm:pb-0">About</p>
-          <div className="flex flex-col gap-2 text-sm text-fg-muted">
-            <p>ネトゲ廃人→飲食店勤務→Web Engineer</p>
-            <p>リモートでWeb Engineerとして勤務中</p>
-            <p>ポジション・技術にとらわれないフルスタックなエンジニアを目指しています。</p>
-          </div>
-        </div>
-
-        <div className="sm:flex sm:items-start py-6 border-b border-border">
-          <p className="text-sm font-semibold text-fg w-1/3 pb-4 sm:pb-0">Experience</p>
-          <div className="flex flex-col gap-6">
+    <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
+      <div className="grid gap-6">
+        <Window title="ステータス">
+          <div className="flex items-center gap-4 p-5 border-b border-border">
+            <img
+              className="h-20 w-20 rounded-full object-cover"
+              src="https://res.cloudinary.com/dzlhvpfmo/image/upload/v1695559567/syu-blog/syu_dyduwv.png"
+              alt="Syu Onoda のアイコン"
+            />
             <div>
-              <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-3">Language</p>
-              <div className="flex items-center gap-4">
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
-                  alt="PHP"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-plain-wordmark.svg"
-                  alt="Ruby"
-                />
-              </div>
-            </div>
-            <div>
-              <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-3">Backend</p>
-              <div className="flex items-center gap-4">
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg"
-                  alt="Laravel"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rails/rails-plain-wordmark.svg"
-                  alt="Rails"
-                />
-              </div>
-            </div>
-            <div>
-              <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-3">Frontend</p>
-              <div className="flex items-center gap-4">
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
-                  alt="Next.js"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-                  alt="React"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg"
-                  alt="Vue.js"
-                />
-              </div>
-            </div>
-            <div>
-              <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-3">DevTool</p>
-              <div className="flex items-center gap-4">
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                  alt="Git"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain-wordmark.svg"
-                  alt="Docker"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                  alt="PostgreSQL"
-                />
-                <img
-                  className="h-10 w-10"
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                  alt="MySQL"
-                />
-              </div>
+              <p className="text-lg font-bold">Syu Onoda</p>
+              <p className="text-sm text-fg-muted">@konjikicity</p>
             </div>
           </div>
-        </div>
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 p-5">
+            <dt className="text-fg-muted">職業</dt>
+            <dd>Web Engineer</dd>
+            <dt className="text-fg-muted">勤務</dt>
+            <dd>リモート</dd>
+            <dt className="text-fg-muted">連絡先</dt>
+            <dd className="flex flex-wrap gap-x-4">
+              {accounts.map(({ href, label }) => (
+                <a key={href} href={href} className={LINK} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              ))}
+            </dd>
+          </dl>
+        </Window>
 
-        <div className="sm:flex sm:items-start mt-6">
-          <p className="text-sm font-semibold text-fg w-1/3 pb-4 sm:pb-0">Articles</p>
-          <div className="flex flex-col gap-3">
-            <a
-              href="https://note.com/konjikicity/n/n64442baaa971"
-              className="text-sm text-brand hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ネトゲ廃人で引きこもりだった僕がエンジニアになるまで
-            </a>
-            <a
-              href="https://qiita.com/konjikicity/items/005cda4b9248803efa7e"
-              className="text-sm text-brand hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              【個人開発】母音法を広めたい！劇団四季も使っている『母音法』で発声練習ができるサービス『BOIトレ ~ 母音法で発声練習 ~』をリリースしました！
-            </a>
+        <Window title="転職履歴">
+          <ol className="divide-y divide-border">
+            {jobs.map((job, index) => {
+              const isCurrent = index === jobs.length - 1;
+              return (
+                <li
+                  key={job}
+                  className={`flex items-center justify-between px-5 py-3 ${isCurrent ? "bg-select font-bold" : ""}`}
+                >
+                  {job}
+                  {isCurrent && <span className="text-sm">現在</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </Window>
+      </div>
+
+      <div className="grid gap-6">
+        <Window title="目標">
+          <p className="p-5 leading-loose">
+            ポジション・技術にとらわれないフルスタックなエンジニアを目指しています。
+          </p>
+        </Window>
+
+        <Window title="スキル">
+          <div className="divide-y divide-border">
+            {skills.map(({ group, items }) => (
+              <div key={group} className="p-5 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center">
+                <h3 className="mb-3 sm:mb-0 text-fg-muted">{group}</h3>
+                <ul className="flex flex-wrap gap-x-7 gap-y-3">
+                  {items.map(({ name, icon }) => (
+                    <li key={name} className="flex items-center gap-2">
+                      <img className="h-7 w-7" src={icon} alt="" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </div>
+        </Window>
+
+        <Window title="外部で書いた記事">
+          <ul className="divide-y divide-border">
+            {articles.map(({ href, title }) => (
+              <li key={href} className="p-5 leading-relaxed">
+                <a href={href} className={LINK} target="_blank" rel="noopener noreferrer">
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Window>
       </div>
     </div>
   );

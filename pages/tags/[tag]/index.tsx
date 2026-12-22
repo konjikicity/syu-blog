@@ -1,7 +1,7 @@
 import Layout from "../../../components/layout";
+import PageHeading from "../../../components/page-heading";
 import Container from "../../../components/container";
 import MoreStories from "../../../components/more-stories";
-import TagStyle from "../../../components/tag-style";
 import Pagination from "../../../components/pagination";
 import { getPostsByTag, getAllTags } from "../../../lib/microcms";
 
@@ -13,17 +13,10 @@ type Props = {
 
 export default function TagIndex({ posts, tag, totalCount }: Props) {
   return (
-    <Layout>
+    <Layout title={`${tag}の記事`}>
       <Container>
-        <div className="pt-12 pb-6 border-b border-border-strong">
-          <div className="flex items-center gap-3 flex-wrap">
-            <TagStyle tag={tag} />
-            <h1 className="text-xl font-bold text-fg tracking-tight">
-              の記事 <span className="text-fg-muted font-normal text-base">({totalCount}件)</span>
-            </h1>
-          </div>
-        </div>
-        <MoreStories posts={posts} />
+        <PageHeading title={`${tag}の記事`} />
+        <MoreStories posts={posts} totalCount={totalCount} />
         <Pagination totalCount={totalCount} currentPage={1} tag={tag} />
       </Container>
     </Layout>

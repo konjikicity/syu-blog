@@ -19,7 +19,7 @@ const Layout = ({ children, title, slug, isPost, coverImage }: Props) => {
         <Meta title={title} slug={slug} isPost={isPost} coverImage={coverImage} />
       </Head>
       <Header />
-      <div className="min-h-screen mb-12">
+      <div className="min-h-screen pb-16">
         <main>{children}</main>
       </div>
       <Footer />

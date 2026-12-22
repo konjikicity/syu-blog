@@ -1,5 +1,6 @@
 import { createClient, MicroCMSImage, MicroCMSListContent } from "microcms-js-sdk";
 import markdownToHtml from "zenn-markdown-html";
+import { DEFAULT_COVER, POSTS_PER_PAGE } from "./constants";
 
 export const client = createClient({
   serviceDomain: process.env.MICROCMS_SERVICE_DOMAIN!,
@@ -25,8 +26,6 @@ export type Post = {
   content: string;
   url?: string;
 };
-
-const POSTS_PER_PAGE = 6;
 
 function buildExcerpt(content: string): string {
   return content
@@ -82,7 +81,7 @@ async function toPost(blog: MicroCMSBlog): Promise<Post> {
   const tags = blog.tags
     ? blog.tags.split(",").map((t) => t.trim()).filter(Boolean)
     : [];
-  let coverImage = blog.coverImage?.url ?? "/cover/default.png";
+  let coverImage = blog.coverImage?.url ?? DEFAULT_COVER;
   if (!blog.coverImage?.url && blog.url) {
     const og = await fetchOgImage(blog.url);
     if (og) coverImage = og;

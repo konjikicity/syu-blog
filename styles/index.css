@@ -5,67 +5,88 @@
 @layer base {
   body {
     @apply bg-bg text-fg antialiased;
+    font-feature-settings: "palt";
+  }
+
+  :focus-visible {
+    outline: 3px solid #e0a100;
+    outline-offset: 2px;
   }
 }
 
-.znc code,
-.znc pre {
-  background: #111111 !important;
-  color: #f0f0f0 !important;
-  border-radius: 4px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.znc a {
-  color: #111111;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.znc blockquote {
-  border-left: 3px solid #111111;
-  background: #F0F0F0;
-  color: #555555;
-}
-
-.toc ol > li {
-  list-style: decimal;
-  padding-left: 0.2em;
-}
-
-.toc {
+.znc {
+  font-size: 1rem;
   line-height: 1.9;
 }
 
-.toc > *:first-child {
-  margin-top: 0;
+.znc h2,
+.znc h3,
+.znc h4 {
+  font-weight: 700;
+}
+
+.znc h2 {
+  border-bottom: 2px solid #a9bcd6;
+}
+
+.znc a {
+  color: #35588f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.znc a:hover {
+  color: #27447a;
+  text-decoration-thickness: 2px;
+}
+
+.znc :not(pre) > code {
+  background: #eef3fa;
+  color: #1c2b45;
+}
+
+.znc pre {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.znc blockquote {
+  border-left-color: #a9bcd6;
+  color: #52627d;
+}
+
+.toc ol {
+  list-style: none;
+}
+
+.toc ol ol {
+  padding-left: 1em;
 }
 
 .toc a {
-  color: #555555;
-}
-
-.toc a.is-active-link {
-  text-decoration: underline;
-  color: #111111;
-  font-weight: 600;
+  display: block;
+  padding: 0.3rem 0.5rem;
+  line-height: 1.6;
+  color: #52627d;
 }
 
 .toc a:hover {
+  color: #1c2b45;
   text-decoration: underline;
-  color: #111111;
 }
 
-.toc ol {
-  padding-left: 1.7em;
-}
-
-.toc ul,
-.toc ol {
-  margin: 1.4rem 0;
-  line-height: 1.7;
-}
-
-.toc ul > li,
-.toc ol > li {
-  margin: 0.4rem 0;
+.toc a.is-active-link {
+  background: #fff3c4;
+  color: #1c2b45;
+  font-weight: 700;
 }
