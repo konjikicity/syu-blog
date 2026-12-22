@@ -3,6 +3,9 @@ import PostContainer from "../../components/post-container";
 import PostBody from "../../components/post-body";
 import PostHeader from "../../components/post-header";
 import Layout from "../../components/layout";
+import Window from "../../components/window";
+import { KIND_NAMES } from "../../components/kind-label";
+import { getPostKind } from "../../lib/post-kind";
 import { getPostBySlug, getAllSlugs } from "../../lib/microcms";
 import tocbot from "tocbot";
 
@@ -25,13 +28,18 @@ type Props = {
     tags: string[];
     coverImage: string;
     htmlContent: string;
+    url: string | null;
   };
 };
 
 export default function Post({ post }: Props) {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
+  const hasHeadings = /<h[23][\s>]/.test(post.htmlContent);
+  const kind = getPostKind({ tags: post.tags, url: post.url ?? undefined });
+
   useEffect(() => {
+    if (!hasHeadings) return;
     tocbot.init({
       tocSelector: ".toc",
       contentSelector: ".body",
@@ -40,25 +48,26 @@ export default function Post({ post }: Props) {
       scrollSmoothOffset: -100,
     });
     return () => tocbot.destroy();
-  }, []);
+  }, [post.slug, hasHeadings]);
 
   return (
     <Layout title={post.title} slug={post.slug} isPost coverImage={post.coverImage}>
       <PostContainer>
-        <div className="relative xl:grid xl:grid-cols-10 xl:gap-6 py-8">
-          <div className="bg-white border border-border-strong xl:col-span-8 p-6 sm:p-10">
-            <article>
+        <div className="py-6 sm:py-10 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-6">
+          <Window title={KIND_NAMES[kind]} as="p" className="max-w-[50rem]">
+            <article className="px-4 py-6 sm:p-12">
               <PostHeader title={post.title} date={post.date} tags={post.tags} />
               <PostBody content={post.htmlContent} />
             </article>
-          </div>
+          </Window>
 
-          <div className="sticky pt-6 px-4 text-sm top-[4.5rem] bg-white border border-border-strong text-fg-muted col-span-2 h-fit hidden xl:block">
-            <p className="font-semibold text-fg text-xs tracking-widest uppercase mb-2">目次</p>
-            <nav className="mt-2 toc" />
-          </div>
+          {hasHeadings && (
+            <Window title="目次" as="p" className="hidden lg:block sticky top-24">
+              <nav aria-label="目次" className="toc p-2 text-sm max-h-[calc(100vh-10rem)] overflow-y-auto" />
+            </Window>
+          )}
 
-          <div className="xl:col-span-8 flex justify-center sm:justify-start gap-3 mt-6">
+          <div className="lg:col-start-1 flex gap-3 mt-6 lg:mt-0">
             <TwitterShareButton url={`${baseUrl}/posts/${post.slug}`} title={post.title}>
               <TwitterIcon size={32} round />
             </TwitterShareButton>
@@ -98,6 +107,7 @@ export async function getStaticProps({
         tags: post.tags,
         coverImage: post.coverImage,
         htmlContent: post.htmlContent,
+        url: post.url ?? null,
       },
     },
     ...(preview ? {} : { revalidate: 60 }),

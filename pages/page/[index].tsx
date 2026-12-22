@@ -1,6 +1,7 @@
 import Container from "../../components/container";
 import MoreStories from "../../components/more-stories";
 import Layout from "../../components/layout";
+import PageHeading from "../../components/page-heading";
 import Pagination from "../../components/pagination";
 import TagFilter from "../../components/tag-filter";
 import { getPagedPosts, getAllTags, POSTS_PER_PAGE } from "../../lib/microcms";
@@ -16,15 +17,18 @@ export default function IndexPage({ posts, totalCount, currentPage, tags }: Prop
   return (
     <Layout>
       <Container>
-        <div className="pt-12 pb-6 border-b border-border-strong">
-          <h1 className="text-4xl font-black text-fg tracking-tighter">SYU BLOG</h1>
-          <p className="mt-2 text-sm text-fg-muted">
-            Web 技術・日常・個人開発について書いています。
-          </p>
-        </div>
-        <TagFilter tags={tags} />
-        {posts.length > 0 && <MoreStories posts={posts} />}
+        <PageHeading
+          title={
+            <>
+              <span className="inline-block">元ネトゲ廃人の、</span>
+              <span className="inline-block">エンジニアブログ</span>
+            </>
+          }
+          description="Web技術・日常・個人開発について書いています。"
+        />
+        <MoreStories posts={posts} totalCount={totalCount} />
         <Pagination totalCount={totalCount} currentPage={currentPage} tag={""} />
+        <TagFilter tags={tags} />
       </Container>
     </Layout>
   );

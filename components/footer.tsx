@@ -1,66 +1,29 @@
-import Link from "next/link";
+const socialLinks = [
+  { href: "https://twitter.com/konjikicity", label: "Twitter" },
+  { href: "https://github.com/konjikicity", label: "GitHub" },
+];
 
 const Footer = () => {
   return (
-    <footer className="bg-fg">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          <div>
-            <p className="text-xs font-semibold text-fg-inverse tracking-widest uppercase mb-3">About</p>
-            <p className="text-sm text-fg-inverse/60 leading-relaxed">
-              元ネトゲ廃人のエンジニアブログ。<br />
-              Web 技術・日常・個人開発を綴ります。
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-fg-inverse tracking-widest uppercase mb-3">Links</p>
-            <ul className="flex flex-col gap-2">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/tags", label: "Categories" },
-                { href: "/prof", label: "Prof" },
-                { href: "/dev", label: "Dev" },
-              ].map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-sm text-fg-inverse/60 hover:text-fg-inverse transition-colors"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-fg-inverse tracking-widest uppercase mb-3">Social</p>
-            <div className="flex gap-4">
+    <footer className="bg-white border-t border-border-strong">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm">
+        <p className="text-fg-muted" suppressHydrationWarning>
+          © {new Date().getFullYear()} SYU BLOG
+        </p>
+        <ul className="flex gap-6">
+          {socialLinks.map(({ href, label }) => (
+            <li key={href}>
               <a
-                href="https://twitter.com/konjikicity"
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="text-fg-inverse/60 hover:text-fg-inverse transition-colors"
+                className="text-brand underline underline-offset-4 hover:text-brand-hover"
               >
-                <i className="fab fa-twitter text-lg" aria-hidden="true" />
+                {label}
               </a>
-              <a
-                href="https://github.com/konjikicity"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-fg-inverse/60 hover:text-fg-inverse transition-colors"
-              >
-                <i className="fab fa-github text-lg" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 pt-6 border-t border-white/10">
-          <p className="text-xs text-fg-inverse/30 text-center tracking-widest" suppressHydrationWarning>
-            © {new Date().getFullYear()} SYU BLOG
-          </p>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

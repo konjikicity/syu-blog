@@ -1,5 +1,5 @@
-import { ArrowRightIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
+import { POSTS_PER_PAGE } from "../lib/constants";
 
 type Props = {
   totalCount: number;
@@ -7,68 +7,46 @@ type Props = {
   tag: string;
 };
 
+const CELL =
+  "inline-flex items-center justify-center min-w-[2.75rem] h-11 px-3 text-sm border tabular-nums";
+const LINK_CELL = `${CELL} bg-white border-border-strong hover:bg-select`;
+
 const Pagination = ({ totalCount, currentPage, tag }: Props) => {
-  const maxPages = Math.ceil(totalCount / 6);
+  const maxPages = Math.ceil(totalCount / POSTS_PER_PAGE);
+
+  if (maxPages <= 1) return null;
 
   const pageHref = (page: number) =>
     tag === "" ? `/page/${page}` : `/tags/${tag}/${page}`;
 
   return (
-    <div className="flex items-center justify-center gap-2 py-8">
-      {currentPage > 1 ? (
-        <Link
-          href={pageHref(currentPage - 1)}
-          className="inline-flex items-center gap-1 px-3 py-2 border border-border-strong text-xs tracking-wide text-fg-muted hover:bg-fg hover:text-fg-inverse transition-colors"
-        >
-          <ArrowLeftIcon className="h-3.5 w-3.5" />
-          Prev
+    <nav aria-label="ページ送り" className="flex flex-wrap items-center gap-1.5 mt-4">
+      {currentPage > 1 && (
+        <Link href={pageHref(currentPage - 1)} className={LINK_CELL}>
+          前へ
         </Link>
-      ) : (
-        <span className="inline-flex items-center gap-1 px-3 py-2 border border-border text-xs tracking-wide text-fg-subtle cursor-not-allowed opacity-40">
-          <ArrowLeftIcon className="h-3.5 w-3.5" />
-          Prev
-        </span>
       )}
-
-      <div className="flex items-center gap-1">
-        {Array.from({ length: maxPages }).map((_, index) => {
-          const page = index + 1;
-          const isCurrent = currentPage === page;
-          return isCurrent ? (
-            <span
-              key={page}
-              aria-current="page"
-              className="inline-flex items-center justify-center w-9 h-9 text-xs font-bold bg-fg text-fg-inverse border border-fg"
-            >
-              {page}
-            </span>
-          ) : (
-            <Link
-              key={page}
-              href={pageHref(page)}
-              className="inline-flex items-center justify-center w-9 h-9 text-xs border border-border text-fg-muted hover:border-border-strong hover:text-fg transition-colors"
-            >
-              {page}
-            </Link>
-          );
-        })}
-      </div>
-
-      {currentPage < maxPages ? (
-        <Link
-          href={pageHref(currentPage + 1)}
-          className="inline-flex items-center gap-1 px-3 py-2 border border-border-strong text-xs tracking-wide text-fg-muted hover:bg-fg hover:text-fg-inverse transition-colors"
-        >
-          Next
-          <ArrowRightIcon className="h-3.5 w-3.5" />
+      {Array.from({ length: maxPages }, (_, index) => index + 1).map((page) =>
+        page === currentPage ? (
+          <span
+            key={page}
+            aria-current="page"
+            className={`${CELL} bg-brand border-brand text-fg-inverse font-bold`}
+          >
+            {page}
+          </span>
+        ) : (
+          <Link key={page} href={pageHref(page)} className={LINK_CELL}>
+            {page}
+          </Link>
+        ),
+      )}
+      {currentPage < maxPages && (
+        <Link href={pageHref(currentPage + 1)} className={LINK_CELL}>
+          次へ
         </Link>
-      ) : (
-        <span className="inline-flex items-center gap-1 px-3 py-2 border border-border text-xs tracking-wide text-fg-subtle cursor-not-allowed opacity-40">
-          Next
-          <ArrowRightIcon className="h-3.5 w-3.5" />
-        </span>
       )}
-    </div>
+    </nav>
   );
 };
 

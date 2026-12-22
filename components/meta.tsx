@@ -1,3 +1,5 @@
+import { resolveOgImage } from "../lib/og-image";
+
 type Props = {
   title?: string;
   slug?: string;
@@ -9,17 +11,7 @@ const Meta = ({ title, slug, isPost, coverImage }: Props) => {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const ogUrl = isPost && slug ? `${baseUrl}/posts/${slug}` : baseUrl;
   const ogType = isPost ? "article" : "website";
-  const resolvedCoverImage =
-    isPost && coverImage
-      ? /^https?:\/\//.test(coverImage)
-        ? coverImage
-        : `${baseUrl}${coverImage}`
-      : null;
-  const ogImage =
-    resolvedCoverImage ??
-    (title
-      ? `${baseUrl}/api/og?title=${encodeURIComponent(title)}`
-      : `${baseUrl}/api/og`);
+  const ogImage = resolveOgImage({ baseUrl, title, isPost, coverImage });
 
   return (
     <>
@@ -57,7 +49,7 @@ const Meta = ({ title, slug, isPost, coverImage }: Props) => {
       <link rel="shortcut icon" href="/favicon/favicon.ico" />
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="msapplication-config" content="/favicon/browserconfig.xml" />
-      <meta name="theme-color" content="#fff" />
+      <meta name="theme-color" content="#35588F" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:image" content={ogImage} />
       <meta property="og:title" content={title ?? "syu-blog"} />

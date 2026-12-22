@@ -1,19 +1,13 @@
 import { AppProps } from "next/app";
-import { Inter, Noto_Sans_JP } from "next/font/google";
-import "../styles/index.css";
+import { BIZ_UDPGothic } from "next/font/google";
 import "zenn-content-css";
+import "../styles/index.css";
 import { useEffect } from "react";
 
-const inter = Inter({
+const uiFont = BIZ_UDPGothic({
+  weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const noto = Noto_Sans_JP({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-noto",
+  variable: "--font-ui",
   display: "swap",
   preload: false,
 });
@@ -24,7 +18,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   }, []);
 
   return (
-    <div className={`${inter.variable} ${noto.variable}`}>
+    <div className={`${uiFont.variable} font-sans`}>
       <Component {...pageProps} />
     </div>
   );

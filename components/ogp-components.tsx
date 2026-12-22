@@ -1,99 +1,99 @@
 type Props = {
-  title: string;
+  title?: string;
+};
+
+const titleFontSize = (title: string) => {
+  if (title.length <= 24) return 76;
+  if (title.length <= 48) return 60;
+  return 46;
 };
 
 const OgpComponents = ({ title }: Props) => {
   const isSiteTop = !title || title === "syu-blog";
-  const displayTitle = isSiteTop ? "SYU BLOG" : title;
+  const lines = isSiteTop ? ["元ネトゲ廃人の、", "エンジニアブログ"] : [title];
 
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
-        background: "#F8F8F8",
+        background: "#DDE7F3",
         display: "flex",
-        flexDirection: "column",
-        position: "relative",
-        fontFamily: "NotoSansJP, sans-serif",
+        padding: 48,
+        fontFamily: "BIZUDPGothic, sans-serif",
+        fontWeight: 700,
+        color: "#1C2B45",
       }}
     >
-      <div
-        style={{
-          width: "100%",
-          height: 16,
-          background: "#111111",
-        }}
-      />
-
       <div
         style={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "flex-start",
-          padding: "0 80px",
+          background: "#FFFFFF",
+          border: "3px solid #35588F",
+          borderRadius: "16px 16px 0 0",
+          overflow: "hidden",
         }}
       >
-        <span
+        <div
           style={{
-            color: "#555555",
-            fontSize: 24,
-            letterSpacing: 6,
-            marginBottom: 32,
+            display: "flex",
+            alignItems: "center",
+            height: 76,
+            padding: "0 40px",
+            background: "#35588F",
+            color: "#FFFFFF",
+            fontSize: 32,
           }}
         >
           SYU BLOG
-        </span>
-        <h2
-          style={{
-            color: "#111111",
-            fontSize: isSiteTop ? 96 : 64,
-            fontWeight: 700,
-            lineHeight: 1.3,
-            margin: 0,
-            letterSpacing: isSiteTop ? 4 : 0,
-          }}
-        >
-          {displayTitle}
-        </h2>
-      </div>
+        </div>
 
-      <div
-        style={{
-          width: "100%",
-          padding: "24px 80px",
-          borderTop: "1px solid #D8D8D8",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <span
+        <div
           style={{
-            color: "#555555",
-            fontSize: 24,
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 56px",
           }}
         >
-          元ネトゲ廃人のエンジニアブログ
-        </span>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <img
-            src="https://github.com/konjikicity.png"
-            alt="Syu Onoda"
-            width="48"
-            height="48"
-            style={{ borderRadius: 48 }}
-          />
-          <span
+          <div
             style={{
-              color: "#111111",
-              fontSize: 24,
+              display: "flex",
+              flexDirection: "column",
+              width: "100%",
+              fontSize: isSiteTop ? 84 : titleFontSize(title),
+              lineHeight: 1.4,
+              wordBreak: "break-word",
             }}
           >
-            @konjikicity
-          </span>
+            {lines.map((line) => (
+              <div key={line} style={{ display: "flex" }}>
+                {line}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            height: 88,
+            padding: "0 40px",
+            background: "#FFF3C4",
+            fontSize: 28,
+          }}
+        >
+          <img
+            src="https://github.com/konjikicity.png"
+            alt=""
+            width="52"
+            height="52"
+            style={{ marginRight: 16 }}
+          />
+          @konjikicity
         </div>
       </div>
     </div>

@@ -14,24 +14,25 @@ export default async function ogp(req: NextRequest) {
     ? searchParams.get("title")?.slice(0, 100)
     : "syu-blog";
 
-  const STATIC_OGP_TEXT = "SYU BLOG 元ネトゲ廃人のエンジニアブログ @konjikicity";
+  const STATIC_OGP_TEXT = "SYU BLOG 元ネトゲ廃人の、エンジニアブログ @konjikicity";
   const fontData = await fetchFont(`${title ?? ""}${STATIC_OGP_TEXT}`);
 
   return new ImageResponse(<OgpComponents title={title} />, {
     width: 1200,
-    height: 600,
+    height: 630,
     fonts: [
       {
-        name: "NotoSansJP",
+        name: "BIZUDPGothic",
         data: fontData,
         style: "normal",
+        weight: 700,
       },
     ],
   });
 }
 
 export async function fetchFont(text: string): Promise<ArrayBuffer | null> {
-  const googleFontsUrl = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP&text=${encodeURIComponent(
+  const googleFontsUrl = `https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@700&text=${encodeURIComponent(
     text,
   )}`;
 

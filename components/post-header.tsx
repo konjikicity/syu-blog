@@ -9,16 +9,18 @@ type Props = {
 
 const PostHeader = ({ title, tags, date }: Props) => {
   return (
-    <div className="mb-8 pb-6 border-b border-border-strong">
-      <h1 className="text-2xl sm:text-3xl font-black text-fg leading-tight tracking-tight mb-4">
+    <div className="mb-10">
+      <DateFormatter dateString={date} />
+      <h1 className="mt-2 text-2xl sm:text-[1.75rem] font-bold leading-normal sm:leading-normal [overflow-wrap:anywhere]">
         {title}
       </h1>
-      <div className="flex items-center flex-wrap gap-2 mb-3">
-        {tags.map((tag) => (
-          <TagStyle key={tag} tag={tag} />
-        ))}
-      </div>
-      <DateFormatter dateString={date} />
+      {tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-4">
+          {tags.map((tag) => (
+            <TagStyle key={tag} tag={tag} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
